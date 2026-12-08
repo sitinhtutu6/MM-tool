@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Tải ManMan cho Path of Exile 2 từ GitHub Releases.">
+  <meta property="og:title" content="Tải ManMan · Path of Exile 2">
+  <meta property="og:description" content="Bản tải ManMan cho Windows từ GitHub Releases.">
+  <title>Tải ManMan · Path of Exile 2</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background-color: #101316;
+      color: #f6efe6;
+      --muted: #b9b5ad;
+      --stroke: #3e4348;
+      --accent: #efbf82;
+      --accent-hover: #f9d7a9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(ellipse at 22% 0%, #32251b 0%, transparent 52%),
+        radial-gradient(ellipse at 98% 100%, #1d2f31 0%, transparent 55%),
+        #101316;
+    }
+
+    main { width: min(100%, 37rem); }
+
+    .panel {
+      padding: clamp(1.4rem, 4vw, 3.25rem);
+      border: 1px solid var(--stroke);
+      border-top-color: #987651;
+      border-radius: 1rem;
+      background: linear-gradient(156deg, #242321 0%, #1c2023 60%);
+    }
+
+    .platform {
+      margin: 0 0 0.6rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.65rem, 9vw, 4.3rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .description {
+      margin: 1rem 0 1.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .action {
+      min-height: 3rem;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--stroke);
+      border-radius: 0.6rem;
+      background: #272b2e;
+      color: inherit;
+      font: inherit;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action:hover { background: #34393d; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #221910; }
+    .primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #8fe3d5;
+      outline-offset: 4px;
+    }
+
+    .copy-status { color: var(--accent); line-height: 1.5; margin: 0; }
+    .copy-status:not(:empty) { margin-top: 0.9rem; }
+
+    .copy-fallback { margin-top: 1rem; }
+    .copy-fallback label { display: block; color: var(--muted); margin-bottom: 0.45rem; }
+    .copy-fallback input {
+      width: 100%;
+      min-height: 2.7rem;
+      padding: 0.55rem 0.65rem;
+      color: inherit;
+      background: #121518;
+      border: 1px solid var(--stroke);
+      border-radius: 0.45rem;
+      font: inherit;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.3rem;
+      border-top: 1px solid var(--stroke);
+      margin-top: 1.7rem;
+      padding-top: 1.05rem;
+    }
+
+    footer a { color: var(--muted); text-underline-offset: 0.2em; }
+    footer a:hover { color: #f6efe6; }
+
+    @media (max-width: 29rem) {
+      .action { width: 100%; }
+    }
+
+    @media (forced-colors: active) {
+      .action { border: 1px solid ButtonText; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <section class="panel">
+      <p class="platform">Path of Exile 2</p>
+      <h1 id="title">ManMan</h1>
+      <p class="description">Tải công cụ cho Windows từ GitHub Releases.</p>
+      <div class="actions">
+        <a class="action primary" id="download" href="https://github.com/sitinhtutu6/PoE-Tool/releases/latest/download/PoEMM.exe">Tải cho Windows</a>
+        <button class="action" type="button" id="copy" hidden>Sao chép link tải</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="download-url">Sao chép đường dẫn bên dưới</label>
+        <input id="download-url" type="url" readonly>
+      </div>
+      <footer>
+        <a href="https://github.com/sitinhtutu6/PoE-Tool/releases/latest">Xem bản phát hành</a>
+        <a href="https://discord.gg/HMu86pBCU3">Discord ManMan</a>
+      </footer>
+    </section>
+  </main>
+  <script>
+    const download = document.querySelector('#download');
+    const copy = document.querySelector('#copy');
+    const status = document.querySelector('#copy-status');
+    const fallback = document.querySelector('#copy-fallback');
+    const input = document.querySelector('#download-url');
+    copy.hidden = false;
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(download.href);
+        status.textContent = 'Đã sao chép link tải.';
+        fallback.hidden = true;
+      } catch {
+        status.textContent = '';
+        fallback.hidden = false;
+        input.value = download.href;
+        input.focus();
+        input.select();
+      }
+    });
+  </script>
+</body>
+</html>
